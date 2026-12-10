@@ -1,0 +1,68 @@
+.install {
+  width: min(100%, 27rem);
+  margin: 1.75rem auto 0;
+  scroll-margin-top: 1.5rem;
+}
+
+.command {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3.25rem;
+  padding: 0.3rem 0.45rem 0.3rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  box-shadow: 0 8px 21px -16px var(--accent);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: clamp(0.76rem, 2.9vw, 0.91rem);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.shell {
+  color: var(--mint);
+  font-weight: 660;
+}
+
+.command code {
+  flex: 1;
+  font-family: inherit;
+  overflow-wrap: anywhere;
+}
+
+.copyCommand {
+  display: inline-flex;
+  flex: none;
+  width: 2.25rem;
+  min-height: 2.25rem;
+  margin-inline-start: auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.copyCommand:hover {
+  border-color: var(--line);
+  background: var(--accent-wash);
+  color: var(--accent);
+}
+
+.feedback {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
