@@ -1,0 +1,336 @@
+.stories {
+  border-top: 1px solid var(--line);
+  padding-inline: max(1.5rem, (100% - 68rem) / 2);
+}
+
+.row {
+  padding-block: clamp(4rem, 7vw, 6rem);
+  scroll-margin-top: 1rem;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.syncLayout,
+.shareLayout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5.5rem);
+}
+
+.syncLayout {
+  grid-template-areas: "panel copy";
+}
+
+.shareLayout {
+  grid-template-areas: "copy panel";
+}
+
+.copy {
+  grid-area: copy;
+}
+
+.copy h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 750;
+  letter-spacing: -0.043em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.copy p {
+  margin: 1rem 0 0;
+  max-width: 31rem;
+  color: var(--muted);
+  font-size: clamp(0.95rem, 1.5vw, 1.075rem);
+  line-height: 1.75;
+}
+
+.panel {
+  grid-area: panel;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--illustration-grid) 1px, transparent 1px);
+  background-size: 0.9rem 0.9rem;
+  box-shadow: var(--floating-shadow);
+}
+
+.syncPanel {
+  background-color: color-mix(in srgb, var(--accent-wash) 42%, var(--surface));
+}
+
+.sharePanel {
+  background-color: color-mix(in srgb, var(--mint-wash) 42%, var(--surface));
+}
+
+.devices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(1.25rem, 4rem) minmax(0, 1fr);
+  align-items: start;
+  margin-block: 0.15rem 1.45rem;
+}
+
+.device {
+  display: grid;
+  justify-items: center;
+  gap: 0.28rem;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.device strong {
+  font-size: 0.825rem;
+  font-weight: 680;
+}
+
+.device > span:last-child {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(3.5rem, 8vw, 4.75rem);
+  height: 3rem;
+  margin-bottom: 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+  border-radius: 0.35rem;
+  background: var(--surface);
+  color: var(--accent);
+}
+
+.screen::before,
+.screen::after,
+.connection::after {
+  content: "";
+}
+
+.screen::before {
+  width: 1.45rem;
+  height: 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 0.3rem;
+  background: linear-gradient(90deg, transparent 50%, currentColor 50%);
+  rotate: -30deg;
+}
+
+.screen::after {
+  position: absolute;
+  top: calc(100% + 1px);
+  height: 0.2rem;
+  border-radius: 0 0 0.24rem 0.24rem;
+  background: color-mix(in srgb, var(--accent) 47%, var(--line));
+}
+
+.laptop::after {
+  width: calc(100% + 0.65rem);
+}
+
+.workstation::after {
+  width: 40%;
+  margin-top: 0.25rem;
+}
+
+.workstation {
+  box-shadow: 0 0.85rem 0 -0.77rem var(--accent);
+}
+
+.connection {
+  position: relative;
+  margin: 1.5rem 0.1rem 0;
+  border-top: 1px solid currentColor;
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+.connection::after {
+  position: absolute;
+  top: -0.24rem;
+  right: 0;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  rotate: 45deg;
+}
+
+.receipt,
+.file {
+  min-width: 0;
+  padding: clamp(0.8rem, 2.25vw, 1.2rem);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--surface);
+}
+
+.receipt a {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 680;
+}
+
+.receipt a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.receipt p {
+  margin: 0.42rem 0 0.65rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.transfer,
+.fileFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.transfer {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.transfer strong {
+  color: var(--mint);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.fileHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fileHeading strong,
+.fileHeading code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.fileHeading strong {
+  margin-bottom: 0.22rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.fileHeading code {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.document {
+  position: relative;
+  display: grid;
+  flex: 0 0 2rem;
+  width: 2rem;
+  height: 2.45rem;
+  place-items: end center;
+  padding-bottom: 0.4rem;
+  clip-path: polygon(0 0, 68% 0, 100% 27%, 100% 100%, 0 100%);
+  border: 1px solid color-mix(in srgb, var(--mint) 35%, var(--line));
+  border-radius: 0.3rem;
+  background: var(--mint-wash);
+  color: var(--mint);
+}
+
+.document::before {
+  width: 0.86rem;
+  height: 0.65rem;
+  border-block: 1px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+  content: "";
+}
+
+.document::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 32%;
+  height: 27%;
+  background: color-mix(in srgb, var(--mint) 38%, var(--mint-wash));
+  content: "";
+}
+
+.contents {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.contents li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.contents li::before {
+  flex: none;
+  width: 0.34rem;
+  height: 0.34rem;
+  border-radius: 50%;
+  background: var(--mint);
+  content: "";
+}
+
+.audit {
+  color: var(--mint);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-radius: 0.5rem;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.download:hover {
+  background: color-mix(in srgb, var(--accent) 17%, var(--accent-wash));
+}
+
+@media (width <= 760px) {
+  .stories {
+    padding-inline: 1rem;
+  }
+
+  .syncLayout,
+  .shareLayout {
+    max-width: 32rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "panel";
+    gap: 1.65rem;
+    margin-inline: auto;
+  }
+}

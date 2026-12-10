@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FeatureStories } from "./feature-stories";
 import { HandoffFlow } from "./handoff-flow";
 import { HeroArtwork } from "./hero-artwork";
 import { HeroInstall } from "./hero-install";
@@ -85,6 +86,7 @@ export default function LandingPage({ locale }: { locale: keyof typeof content }
           </div>
         </section>
         <HandoffFlow locale={locale} />
+        <FeatureStories locale={locale} repositoryUrl={repositoryUrl} />
       </main>
       <SiteFooter locale={locale} repositoryUrl={repositoryUrl} />
     </div>

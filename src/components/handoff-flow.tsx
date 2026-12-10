@@ -2,21 +2,29 @@ import Image from "next/image";
 import styles from "./handoff-flow.module.css";
 
 const agents = [
-  { name: "Claude Code", icon: "/brand/agents/claude-code.svg", style: styles.claude },
-  { name: "Agent Capsule", icon: "/brand/capsule.svg", style: styles.capsule },
-  { name: "Codex", icon: "/brand/agents/codex.svg", style: styles.codex },
+  { name: "Claude Code", icon: "claude-code.svg" },
+  { name: "Codex CLI", icon: "codex.svg" },
+  { name: "DeepSeek Harness", icon: "deepseek-harness.svg" },
+  { name: "Pi", icon: "pi.svg" },
+  { name: "Antigravity", icon: "antigravity.svg" },
 ] as const;
 
 const messages = {
   "zh-CN": {
-    title: "会话如何交接",
-    description: "在同一个工作区，把手上的任务交给下一个 Agent。",
-    steps: ["修改 slug.mjs", "带走会话与未提交改动", "补上并运行回归测试"],
+    title: "把会话交给下一个 Agent",
+    description: "从任一受支持的 Agent 导出会话，把对话、工具记录和项目改动带到下一个兼容客户端。",
+    source: "导出会话",
+    destination: "导入会话",
+    next: "下一个 Agent",
+    resume: "打开会话，继续手上的任务",
   },
   en: {
-    title: "How a handoff works",
-    description: "Pick up the same task with another agent in the same workspace.",
-    steps: ["Edit slug.mjs", "Carry the conversation and edits", "Add and run the regression test"],
+    title: "Hand off to your next agent",
+    description: "Export a session from any supported agent and carry the conversation, tool history, and project edits to your next compatible client.",
+    source: "Export a session",
+    destination: "Import a session",
+    next: "Your next agent",
+    resume: "Open the session and pick up the task",
   },
 } as const;
 
@@ -29,19 +37,40 @@ export function HandoffFlow({ locale }: { locale: keyof typeof messages }) {
         <h2 className={styles.title} id="handoff-heading">{copy.title}</h2>
         <p className={styles.description}>{copy.description}</p>
 
-        <ol className={styles.flow} role="list">
-          {agents.map(({ name, icon, style }, index) => (
-            <li key={name} className={`${styles.step} ${style}`}>
-              <span className={styles.mark}>
-                <Image src={icon} width={24} height={24} alt="" unoptimized />
+        <div className={styles.transfer}>
+          <div>
+            <h3 className={styles.label} id="handoff-source">{copy.source}</h3>
+            <ul className={styles.agents} role="list" aria-labelledby="handoff-source">
+              {agents.map(({ name, icon }) => (
+                <li key={name}>
+                  <Image src={`/brand/agents/${icon}`} width={26} height={26} alt="" unoptimized />
+                  <span className={styles.agentName}>{name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <span className={styles.arrow} aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3.5 12h16m-6-6 6 6-6 6" />
+            </svg>
+          </span>
+
+          <div>
+            <h3 className={styles.label}>{copy.destination}</h3>
+            <div className={styles.target}>
+              <span className={styles.targetIcon} aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M8 9h8m-8 4h5m-8 5 3-2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1Z" />
+                </svg>
               </span>
-              <div className={styles.stepCopy}>
-                <h3>{name}</h3>
-                <p>{copy.steps[index]}</p>
+              <div>
+                <p className={styles.targetTitle}>{copy.next}</p>
+                <p className={styles.targetDescription}>{copy.resume}</p>
               </div>
-            </li>
-          ))}
-        </ol>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
