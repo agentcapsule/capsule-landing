@@ -1,7 +1,9 @@
 import Image from "next/image";
+import { HandoffFlow } from "./handoff-flow";
 import { HeroArtwork } from "./hero-artwork";
 import { HeroInstall } from "./hero-install";
 import styles from "./landing-page.module.css";
+import { SiteFooter } from "./site-footer";
 import { ThemeToggle } from "./theme-toggle";
 
 const repositoryUrl = "https://github.com/agentcapsule/agent-capsule";
@@ -82,7 +84,9 @@ export default function LandingPage({ locale }: { locale: keyof typeof content }
             <HeroArtwork locale={locale} />
           </div>
         </section>
+        <HandoffFlow locale={locale} />
       </main>
+      <SiteFooter locale={locale} repositoryUrl={repositoryUrl} />
     </div>
   );
 }

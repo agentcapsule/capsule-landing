@@ -2,6 +2,7 @@
 
 :root {
   color-scheme: light dark;
+  scroll-padding-top: 5rem;
   --page: light-dark(#f8f8f2, #10131e);
   --surface: light-dark(#fffef9, #191e2d);
   --text: light-dark(#202638, #f0f2fa);

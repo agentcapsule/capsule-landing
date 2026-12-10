@@ -4,7 +4,8 @@
 }
 
 .header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 2;
   width: min(100% - 3rem, 68rem);
   margin-inline: auto;
