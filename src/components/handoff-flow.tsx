@@ -11,12 +11,12 @@ const agents = [
 
 const messages = {
   "zh-CN": {
-    title: "把会话交给下一个 Agent",
-    description: "从任一受支持的 Agent 导出会话，把对话、工具记录和项目改动带到下一个兼容客户端。",
+    title: "跨 Agent 无缝交接",
+    description: "从任意支持的 Agent 导出会话，在另一个 Agent 中完整还原对话、工具调用与工作区改动。",
     source: "导出会话",
     destination: "导入会话",
     next: "下一个 Agent",
-    resume: "打开会话，继续手上的任务",
+    resume: "打开即续接当前进度",
   },
   en: {
     title: "Hand off to your next agent",

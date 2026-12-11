@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { FeatureStories } from "./feature-stories";
 import { HandoffFlow } from "./handoff-flow";
-import { HeroArtwork } from "./hero-artwork";
 import { HeroInstall } from "./hero-install";
 import styles from "./landing-page.module.css";
 import { SiteFooter } from "./site-footer";
@@ -15,8 +14,8 @@ const content = {
     navigation: "主导航",
     docs: "文档",
     install: "安装",
-    title: ["带着上下文，", "换个 Agent 接着做"],
-    description: "把会话、工具记录和未提交的改动带到下一个 Agent。",
+    title: ["Agent Capsule", "上下文，随身带走"],
+    description: "将对话历史、工具调用与未提交改动打包为胶囊，在任意 Agent 间无缝延续。",
     language: { href: "/en/", code: "en", label: "EN", name: "English" },
     light: "切换到浅色主题",
     dark: "切换到深色主题",
@@ -26,7 +25,7 @@ const content = {
     navigation: "Main navigation",
     docs: "Docs",
     install: "Install",
-    title: ["Switch agents.", "Keep your context."],
+    title: ["Agent Capsule", "Switch agents, keep context."],
     description: "Carry your conversation, tool history, and uncommitted changes to your next agent.",
     language: { href: "/", code: "zh-CN", label: "中文", name: "简体中文" },
     light: "Switch to light theme",
@@ -76,13 +75,12 @@ export default function LandingPage({ locale }: { locale: keyof typeof content }
           <div className={styles.heroInner}>
             <div className={styles.heroCopy}>
               <h1 className={styles.title} id="hero-heading">
-                <span>{copy.title[0]}</span>{" "}
+                <span className={styles.titleBrand}>{copy.title[0]}</span>{" "}
                 <span className={styles.titleAccent}>{copy.title[1]}</span>
               </h1>
               <p className={styles.description}>{copy.description}</p>
               <HeroInstall locale={locale} />
             </div>
-            <HeroArtwork locale={locale} />
           </div>
         </section>
         <HandoffFlow locale={locale} />

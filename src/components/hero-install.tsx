@@ -10,7 +10,7 @@ const messages = {
     section: "安装 Agent Capsule",
     copyCommand: "复制安装命令",
     copied: "已复制",
-    manualCopy: "可以手动选择并复制文本。",
+    manualCopy: "请手动选中并复制命令",
   },
   en: {
     section: "Install Agent Capsule",
