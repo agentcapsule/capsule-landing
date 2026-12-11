@@ -18,11 +18,12 @@
   align-items: center;
   min-height: 3.375rem;
   padding: 0.4rem 0.5rem 0.4rem 0.95rem;
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--border-nav);
   border-radius: var(--radius-pill);
   background: var(--surface-nav);
-  backdrop-filter: blur(16px);
-  box-shadow: var(--shadow-nav);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+  box-shadow: var(--nav-highlight), var(--shadow-nav);
 }
 
 .brand {
@@ -47,7 +48,7 @@
 
 .navLinks {
   gap: 0.25rem;
-  color: var(--muted);
+  color: var(--nav-text);
   font-size: 0.875rem;
   font-weight: var(--weight-regular);
   white-space: nowrap;
@@ -72,7 +73,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--muted);
+  color: var(--nav-text);
   cursor: pointer;
   transition: background-color 180ms ease, color 180ms ease;
 }
@@ -87,7 +88,7 @@
 
 .navLinks a:hover,
 .navControl:hover {
-  background: var(--surface-1);
+  background: var(--nav-control-hover);
   color: var(--text);
 }
 
