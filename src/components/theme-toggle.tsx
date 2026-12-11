@@ -3,13 +3,8 @@
 import { useSyncExternalStore } from "react";
 import { themeStorageKey } from "@/lib/theme";
 
-const systemThemeQuery = "(prefers-color-scheme: dark)";
-
 function readTheme() {
-  const theme = document.documentElement.dataset.theme;
-  if (theme === "light" || theme === "dark") return theme;
-
-  return window.matchMedia(systemThemeQuery).matches ? "dark" : "light";
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 function subscribeToTheme(onChange: () => void) {
@@ -18,12 +13,8 @@ function subscribeToTheme(onChange: () => void) {
     attributeFilter: ["data-theme"],
   });
 
-  const systemTheme = window.matchMedia(systemThemeQuery);
-  systemTheme.addEventListener("change", onChange);
-
   return () => {
     observer.disconnect();
-    systemTheme.removeEventListener("change", onChange);
   };
 }
 
@@ -36,7 +27,7 @@ export function ThemeToggle({
   darkLabel: string;
   className?: string;
 }) {
-  const theme = useSyncExternalStore(subscribeToTheme, readTheme, () => "light");
+  const theme = useSyncExternalStore(subscribeToTheme, readTheme, () => "dark");
   const label = theme === "dark" ? lightLabel : darkLabel;
 
   function toggle() {

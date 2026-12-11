@@ -1,7 +1,29 @@
 import type { Metadata } from "next";
+import { DM_Sans, Fragment_Mono, Montserrat } from "next/font/google";
 import type { ReactNode } from "react";
 import { themeStorageKey } from "@/lib/theme";
 import "@/app/globals.css";
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+
+const fragmentMono = Fragment_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-fragment-mono",
+  display: "swap",
+});
 
 const siteMetadata = {
   "zh-CN": {
@@ -33,8 +55,7 @@ export function metadataFor(locale: Locale): Metadata {
   };
 }
 
-// Restore the explicit preference before the page is painted. CSS follows the
-// system preference when there is no explicit choice.
+// Default to dark theme; restore light theme only when explicitly saved.
 const restoreTheme = `
   try {
     const theme = localStorage.getItem(${JSON.stringify(themeStorageKey)});
@@ -52,7 +73,12 @@ export function DocumentLayout({
   children: ReactNode;
 }) {
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html
+      lang={locale}
+      data-theme="dark"
+      className={`${dmSans.variable} ${montserrat.variable} ${fragmentMono.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
         {children}

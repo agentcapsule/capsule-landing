@@ -1,45 +1,151 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
-  scroll-padding-top: 5rem;
-  --page: light-dark(#f8f8f2, #10131e);
-  --surface: light-dark(#fffef9, #191e2d);
-  --text: light-dark(#202638, #f0f2fa);
-  --muted: light-dark(#525a6c, #aeb8cc);
-  --line: light-dark(#dbdfea, #323c52);
-  --accent: light-dark(#443ba2, #b0b7ff);
-  --accent-wash: light-dark(#eeedf9, #242847);
-  --mint: light-dark(#086c56, #80e1c3);
-  --mint-wash: light-dark(#e1f4eb, #1b393b);
-  --glow: light-dark(#edecfc, #202542);
-  --mint-glow: light-dark(#e7f3ec, #132e31);
-  --floating-shadow: 0 20px 58px -24px light-dark(#777aa78a, #000a);
-  --illustration-grid: light-dark(#4f4b9518, #8b96cb1c);
+  color-scheme: dark;
+  scroll-padding-top: 5.5rem;
+
+  /* Typography Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-heading: 400;
+  --weight-heading-latin: 500;
+
+  /* Layout & Radius Scale */
+  --container-max: 71.25rem;
+  --radius-card: 16px;
+  --radius-inner: 10px;
+  --radius-control: 8px;
+  --radius-pill: 9999px;
+
+  /* Dark-First Surface & Color Tokens */
+  --page: #0a0a0a;
+  --surface-1: hsla(0, 0%, 100%, 0.06);
+  --surface-2: hsla(0, 0%, 100%, 0.035);
+  --surface-3: hsla(0, 0%, 100%, 0.02);
+  --surface-stage: #101114;
+  --surface-floating: rgba(16, 18, 23, 0.88);
+  --surface-nav: rgba(18, 20, 26, 0.72);
+
+  --text: #ffffff;
+  --text-secondary: hsla(0, 0%, 100%, 0.82);
+  --muted: hsla(0, 0%, 100%, 0.54);
+  --text-subtle: hsla(0, 0%, 100%, 0.36);
+
+  --border-subtle: hsla(0, 0%, 100%, 0.06);
+  --border-default: hsla(0, 0%, 100%, 0.08);
+  --border-strong: hsla(0, 0%, 100%, 0.14);
+  --border-hover: hsla(0, 0%, 100%, 0.22);
+
+  --accent: #7da6ff;
+  --accent-wash: rgba(125, 166, 255, 0.1);
+  --accent-border: rgba(125, 166, 255, 0.28);
+
+  --mint: #5eead4;
+  --mint-wash: rgba(94, 234, 212, 0.09);
+  --mint-border: rgba(94, 234, 212, 0.24);
+
+  --danger-wash: rgba(248, 113, 113, 0.11);
+  --danger-text: #fca5a5;
+
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #0a0a0a;
+  --btn-primary-hover: rgba(255, 255, 255, 0.88);
+
+  --hero-atmo-primary: rgba(45, 96, 164, 0.42);
+  --hero-atmo-secondary: rgba(114, 127, 148, 0.22);
+  --hero-atmo-mint: rgba(34, 128, 122, 0.12);
+  --grid-line: hsla(0, 0%, 100%, 0.045);
+
+  --shadow-nav: 0 12px 36px rgba(0, 0, 0, 0.45);
+  --shadow-elevated: 0 0 0 1px hsla(0, 0%, 100%, 0.08), 0 24px 64px rgba(0, 0, 0, 0.55);
+
+  --pi-mark-bg: rgba(94, 234, 212, 0.12);
+  --pi-icon-filter: brightness(2.35) saturate(1.1);
+  --claude-mark-bg: rgba(217, 119, 87, 0.14);
+  --icon-tile-bg: hsla(0, 0%, 100%, 0.05);
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
+:root[lang="en"] {
+  --weight-heading: 500;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --page: #fafafa;
+  --surface-1: #ffffff;
+  --surface-2: #f4f5f8;
+  --surface-3: #f2f4f7;
+  --surface-stage: #ffffff;
+  --surface-floating: rgba(255, 255, 255, 0.92);
+  --surface-nav: rgba(255, 255, 255, 0.78);
+
+  --text: #111318;
+  --text-secondary: rgba(17, 19, 24, 0.8);
+  --muted: rgba(17, 19, 24, 0.56);
+  --text-subtle: rgba(17, 19, 24, 0.38);
+
+  --border-subtle: rgba(17, 19, 24, 0.06);
+  --border-default: rgba(17, 19, 24, 0.09);
+  --border-strong: rgba(17, 19, 24, 0.14);
+  --border-hover: rgba(17, 19, 24, 0.24);
+
+  --accent: #4d6bfe;
+  --accent-wash: rgba(77, 107, 254, 0.08);
+  --accent-border: rgba(77, 107, 254, 0.24);
+
+  --mint: #0d9488;
+  --mint-wash: rgba(13, 148, 136, 0.09);
+  --mint-border: rgba(13, 148, 136, 0.24);
+
+  --danger-wash: rgba(220, 38, 38, 0.08);
+  --danger-text: #b91c1c;
+
+  --btn-primary-bg: #111318;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #272b36;
+
+  --hero-atmo-primary: rgba(77, 107, 254, 0.11);
+  --hero-atmo-secondary: rgba(148, 163, 184, 0.14);
+  --hero-atmo-mint: rgba(13, 148, 136, 0.08);
+  --grid-line: rgba(17, 19, 24, 0.045);
+
+  --shadow-nav: 0 10px 30px -16px rgba(17, 19, 24, 0.18);
+  --shadow-elevated: 0 0 0 1px rgba(17, 19, 24, 0.06), 0 20px 50px -24px rgba(17, 19, 24, 0.2);
+
+  --pi-mark-bg: #e0f2e8;
+  --pi-icon-filter: none;
+  --claude-mark-bg: rgba(217, 119, 87, 0.12);
+  --icon-tile-bg: rgba(17, 19, 24, 0.04);
+}
+
 @theme inline {
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  --font-display: var(--font-montserrat), var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: var(--font-fragment-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", monospace;
+}
+
+html {
+  background-color: var(--page);
 }
 
 body {
   background: var(--page);
   color: var(--text);
   font-family: var(--font-sans);
+  font-weight: var(--weight-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 :where(a, button):focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 4px;
+  outline-offset: 3px;
 }
 
 ::selection {

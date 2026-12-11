@@ -2,11 +2,11 @@ import Image from "next/image";
 import styles from "./handoff-flow.module.css";
 
 const agents = [
-  { name: "Claude Code", icon: "claude-code.svg" },
-  { name: "Codex CLI", icon: "codex.svg" },
-  { name: "DeepSeek Harness", icon: "deepseek-harness.svg" },
-  { name: "Pi", icon: "pi.svg" },
-  { name: "Antigravity", icon: "antigravity.svg" },
+  { id: "claude", name: "Claude Code", icon: "claude-code.svg" },
+  { id: "codex", name: "Codex CLI", icon: "codex.svg" },
+  { id: "deepseek", name: "DeepSeek Harness", icon: "deepseek-harness.svg" },
+  { id: "pi", name: "Pi", icon: "pi.svg" },
+  { id: "antigravity", name: "Antigravity", icon: "antigravity.svg" },
 ] as const;
 
 const messages = {
@@ -41,9 +41,11 @@ export function HandoffFlow({ locale }: { locale: keyof typeof messages }) {
           <div>
             <h3 className={styles.label} id="handoff-source">{copy.source}</h3>
             <ul className={styles.agents} role="list" aria-labelledby="handoff-source">
-              {agents.map(({ name, icon }) => (
+              {agents.map(({ id, name, icon }) => (
                 <li key={name}>
-                  <Image src={`/brand/agents/${icon}`} width={26} height={26} alt="" unoptimized />
+                  <span className={styles.agentIcon} data-agent={id}>
+                    <Image src={`/brand/agents/${icon}`} width={22} height={22} alt="" unoptimized />
+                  </span>
                   <span className={styles.agentName}>{name}</span>
                 </li>
               ))}
