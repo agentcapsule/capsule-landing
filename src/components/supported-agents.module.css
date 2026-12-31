@@ -1,0 +1,91 @@
+.support {
+  width: 100%;
+  margin-top: clamp(2.75rem, 6.5vh, 5rem);
+}
+
+.support h2 {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: var(--weight-regular);
+  letter-spacing: 0.06em;
+}
+
+.agents {
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-card);
+  background: var(--surface-3);
+  color: var(--text-secondary);
+  font-size: clamp(0.75rem, 1.05vw, 0.875rem);
+  line-height: 1.35;
+  text-align: center;
+}
+
+.agents li {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.5rem 0.25rem;
+  text-wrap: balance;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 2.625rem;
+  aspect-ratio: 1;
+  background: var(--icon-tile-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-inner);
+}
+
+.mark img {
+  width: 60%;
+  height: 60%;
+  object-fit: contain;
+}
+
+.mark[data-agent="claude-code"] {
+  background: var(--claude-mark-bg);
+}
+
+.mark[data-agent="pi"] {
+  background: var(--pi-mark-bg);
+}
+
+.mark[data-agent="pi"] img {
+  width: 48%;
+  height: 48%;
+  filter: var(--pi-icon-filter);
+}
+
+.mark[data-agent="pi-roam"] img {
+  width: 45%;
+  height: 45%;
+}
+
+:global([data-theme="dark"]) .mark[data-agent="t3-code"] img {
+  filter: invert(1);
+}
+
+@media (width <= 760px) {
+  .agents li {
+    flex-basis: 25%;
+    gap: 0.55rem;
+    padding-block: 1rem;
+  }
+
+  .agents li:nth-child(n + 5) {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .mark {
+    width: 2.375rem;
+  }
+}

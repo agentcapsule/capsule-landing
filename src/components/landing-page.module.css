@@ -116,7 +116,7 @@
   margin-inline: auto;
   align-items: center;
   justify-items: center;
-  padding: clamp(5.5rem, 11vh, 8.5rem) 0 clamp(4.5rem, 9vh, 6.5rem);
+  padding: clamp(3.25rem, 8vh, 6rem) 0 clamp(3rem, 7vh, 5rem);
 }
 
 .heroInner::before {
@@ -203,7 +203,7 @@
   }
 
   .heroInner {
-    padding: 4rem 0 3.75rem;
+    padding: 3rem 0;
   }
 
   .title {

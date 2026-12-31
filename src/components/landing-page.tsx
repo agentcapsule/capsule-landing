@@ -2,6 +2,7 @@ import Image from "next/image";
 import { FeatureStories } from "./feature-stories";
 import { HandoffFlow } from "./handoff-flow";
 import { HeroInstall } from "./hero-install";
+import { SupportedAgents } from "./supported-agents";
 import styles from "./landing-page.module.css";
 import { SiteFooter } from "./site-footer";
 import { ThemeToggle } from "./theme-toggle";
@@ -81,6 +82,7 @@ export default function LandingPage({ locale }: { locale: keyof typeof content }
               <p className={styles.description}>{copy.description}</p>
               <HeroInstall locale={locale} />
             </div>
+            <SupportedAgents locale={locale} />
           </div>
         </section>
         <HandoffFlow locale={locale} />

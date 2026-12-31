@@ -9,10 +9,18 @@ https://github.com/lobehub/lobe-icons/blob/7b99c6da401e58a966f9f6f3373b000be01b1
 The DeepSeek Harness mark is its website favicon.
 https://github.com/deepseek-ai/deepseek-harness/blob/39163dd30f703a79079e2d2446545cff3c453738/website/public/favicon.svg
 
+The T3 Code mark is the navigation wordmark from https://t3.codes/
+https://github.com/pingdotgg/t3code/blob/fd21d9cf44607c0d5630f08239923d2c704409d4/LICENSE
+
+The Pi Roam mark is the color version of the Pi logo from https://pi.dev/roam
+https://github.com/earendil-works/pi/blob/d9f5a45b395f596a66cda82b8e61e053978149e6/LICENSE
+
 MIT License
 
 Copyright (c) 2023 LobeHub
 Copyright (c) 2026 DeepSeek
+Copyright (c) 2026 T3 Tools Inc.
+Copyright (c) 2026 Earendil Inc.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
