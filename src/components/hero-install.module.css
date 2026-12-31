@@ -4,73 +4,36 @@
   scroll-margin-top: 1.5rem;
 }
 
-.command {
+.methods {
   display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  min-height: 3.125rem;
-  padding: 0.35rem 0.45rem 0.35rem 1.05rem;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-inner);
-  background: var(--surface-1);
-  backdrop-filter: blur(12px);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: clamp(0.76rem, 2.6vw, 0.875rem);
-  font-weight: var(--weight-regular);
-  line-height: 1.45;
-  text-align: left;
-  transition: border-color 180ms ease, background-color 180ms ease;
-}
-
-.command:hover {
-  border-color: var(--border-hover);
-}
-
-.shell {
-  color: var(--mint);
-  opacity: 0.85;
-}
-
-.command code {
-  flex: 1;
-  font-family: inherit;
-  overflow-wrap: anywhere;
-}
-
-.copyCommand {
-  display: inline-flex;
-  flex: none;
-  width: 2.25rem;
-  min-height: 2.25rem;
-  margin-inline-start: auto;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  gap: 0.2rem clamp(0.5rem, 2.5vw, 1.25rem);
+  margin-top: 0.35rem;
 }
 
-.copyCommand:hover {
-  border-color: var(--border-default);
-  background: var(--surface-1);
+.methods button {
+  min-height: 2.25rem;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: clamp(0.75rem, 2vw, 0.82rem);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.methods button:hover,
+.methods button[aria-pressed="true"] {
   color: var(--text);
 }
 
-.feedback {
+.methods button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.feedback:not(:empty) {
   margin: 0.55rem 0 0;
+  line-height: 1.55;
+  text-wrap: pretty;
   color: var(--muted);
   font-size: 0.78rem;
-}
-
-.status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }

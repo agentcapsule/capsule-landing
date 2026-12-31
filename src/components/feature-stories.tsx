@@ -1,7 +1,5 @@
+import { sampleFile, sampleUrl } from "@/lib/site";
 import styles from "./feature-stories.module.css";
-
-const sampleFile = "systems-paper-reviewer.capsule";
-const sampleUrl = `https://raw.githubusercontent.com/agentcapsule/agent-capsule/refs/heads/main/docs/samples/${sampleFile}`;
 
 const messages = {
   "zh-CN": {

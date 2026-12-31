@@ -1,9 +1,10 @@
 import Image from "next/image";
+import { DocumentationLinks } from "./documentation-links";
 import styles from "./site-footer.module.css";
 
 const content = {
-  "zh-CN": { navigation: "页脚导航", docs: "文档" },
-  en: { navigation: "Footer navigation", docs: "Docs" },
+  "zh-CN": { navigation: "页脚导航" },
+  en: { navigation: "Footer navigation" },
 } as const;
 
 export function SiteFooter({
@@ -23,14 +24,14 @@ export function SiteFooter({
             <Image src="/brand/capsule.svg" alt="" width={24} height={24} unoptimized />
             Agent Capsule
           </span>
-          <a className={styles.license} href={`${repositoryUrl}/blob/main/LICENSE`}>
+          <a className={styles.license} href={`${repositoryUrl}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer">
             MIT License
           </a>
         </div>
 
         <nav className={styles.links} aria-label={copy.navigation}>
-          <a href={`${repositoryUrl}/tree/main/docs`}>{copy.docs}</a>
-          <a href={repositoryUrl}>GitHub</a>
+          <DocumentationLinks locale={locale} />
+          <a href={repositoryUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
         </nav>
       </div>
     </footer>

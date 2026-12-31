@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { repositoryUrl, userGuide } from "@/lib/site";
+import { DocumentationLinks } from "./documentation-links";
 import { FeatureStories } from "./feature-stories";
 import { HandoffFlow } from "./handoff-flow";
 import { HeroInstall } from "./hero-install";
@@ -6,24 +8,26 @@ import styles from "./landing-page.module.css";
 import { SiteFooter } from "./site-footer";
 import { ThemeToggle } from "./theme-toggle";
 
-const repositoryUrl = "https://github.com/agentcapsule/agent-capsule";
-
 const content = {
   "zh-CN": {
+    resources: "使用与交流",
+    guide: "使用指南",
+    community: "微信交流群",
     home: "Agent Capsule 首页",
     navigation: "主导航",
-    docs: "文档",
     install: "安装",
     title: ["Agent Capsule", "上下文，随身带走"],
-    description: "将对话历史、工具调用与未提交改动打包为胶囊，在任意 Agent 间无缝延续。",
+    description: "将对话、工具调用和未提交的改动打包成胶囊，换个 Agent 接着做。",
     language: { href: "/en/", code: "en", label: "EN", name: "English" },
     light: "切换到浅色主题",
     dark: "切换到深色主题",
   },
   en: {
+    resources: "Help and community",
+    guide: "User guide",
+    community: "WeChat group",
     home: "Agent Capsule home",
     navigation: "Main navigation",
-    docs: "Docs",
     install: "Install",
     title: ["Agent Capsule", "Switch agents, keep context."],
     description: "Carry your conversation, tool history, and uncommitted changes to your next agent.",
@@ -47,7 +51,7 @@ export default function LandingPage({ locale }: { locale: keyof typeof content }
 
           <div className={styles.navLinks}>
             <a href="#install">{copy.install}</a>
-            <a href={`${repositoryUrl}/tree/main/docs`}>{copy.docs}</a>
+            <DocumentationLinks locale={locale} />
           </div>
 
           <div className={styles.navActions}>
@@ -80,6 +84,14 @@ export default function LandingPage({ locale }: { locale: keyof typeof content }
               </h1>
               <p className={styles.description}>{copy.description}</p>
               <HeroInstall locale={locale} />
+              <nav className={styles.resources} aria-label={copy.resources}>
+                <a href={userGuide(locale)} target="_blank" rel="noopener noreferrer">
+                  {copy.guide} <span aria-hidden="true">↗</span>
+                </a>
+                <a href={`${repositoryUrl}/blob/main/docs/assets/readme/wechat-group.png`} target="_blank" rel="noopener noreferrer">
+                  {copy.community} <span aria-hidden="true">↗</span>
+                </a>
+              </nav>
             </div>
           </div>
         </section>
