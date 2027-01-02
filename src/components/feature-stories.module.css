@@ -5,7 +5,7 @@
 
 .row {
   padding-block: clamp(4.5rem, 8vw, 7rem);
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 7rem;
 }
 
 .row + .row {

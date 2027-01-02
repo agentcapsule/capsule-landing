@@ -1,7 +1,7 @@
 .install {
   width: min(100%, 27.5rem);
   margin: 1.75rem auto 0;
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 .command {

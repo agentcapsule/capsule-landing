@@ -1,5 +1,6 @@
 import Image from "next/image";
 import styles from "./handoff-flow.module.css";
+import { HandoffVideo } from "./handoff-video";
 
 const agents = [
   { id: "claude", name: "Claude Code", icon: "claude-code.svg" },
@@ -34,8 +35,13 @@ export function HandoffFlow({ locale }: { locale: keyof typeof messages }) {
   return (
     <section id="how-it-works" className={styles.section} aria-labelledby="handoff-heading">
       <div className={styles.inner}>
-        <h2 className={styles.title} id="handoff-heading">{copy.title}</h2>
-        <p className={styles.description}>{copy.description}</p>
+        <div className={styles.intro}>
+          <div>
+            <h2 className={styles.title} id="handoff-heading">{copy.title}</h2>
+            <p className={styles.description}>{copy.description}</p>
+          </div>
+          <HandoffVideo locale={locale} />
+        </div>
 
         <div className={styles.transfer}>
           <div>

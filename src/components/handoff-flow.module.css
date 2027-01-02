@@ -1,12 +1,29 @@
 .section {
   border-top: 1px solid var(--border-subtle);
   padding-block: clamp(4.5rem, 8vw, 7rem);
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 3.6rem;
 }
 
 .inner {
   width: min(100% - 3rem, var(--container-max));
   margin-inline: auto;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: 1.7rem clamp(2rem, 5.5vw, 5rem);
+}
+
+@media (width <= 830px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section {
+    scroll-margin-top: 2.9rem;
+  }
 }
 
 .title {
